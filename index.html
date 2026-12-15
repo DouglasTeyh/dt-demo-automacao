@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Vitta | Atendimento pelo WhatsApp em Palmares, PE</title>
+<meta name="description" content="Demonstração interativa de atendimento pelo WhatsApp para clínica em Palmares, PE. Projeto demonstrativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--petroleo:#0d3b3e;--petroleo2:#082a2c;--menta:#bfe3d0;--menta2:#e7f3ec;--areia:#f4ead8;--fundo:#f7f5ef;--coral:#e0653a;--coral2:#c44f27;--texto:#1d2b2b;--suave:#5f716e;--linha:#d8ddd2;--zap:#25a35a;--zapfundo:#e9e2d5}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+html,body{overflow-x:clip}section[id]{scroll-margin-top:86px}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
+.wrap{width:min(1220px,93%);margin:0 auto}
+.demo-tag{position:fixed;left:14px;bottom:14px;z-index:70;background:var(--petroleo);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px;box-shadow:0 8px 24px rgba(8,42,44,.35)}
+header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.96);border-bottom:1px solid var(--linha)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.logo .simbolo{width:40px;height:40px;border-radius:12px;background:var(--petroleo);display:grid;place-items:center;color:var(--menta)}
+.logo .nome{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.3rem;color:var(--petroleo);line-height:1}
+.logo small{display:block;font-family:"Inter",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--suave);margin-top:.2rem}
+.menu-links{display:flex;gap:1.7rem;align-items:center}
+.menu-links a{text-decoration:none;font-weight:600;font-size:.94rem}
+.menu-links a:hover{color:var(--coral2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;background:var(--coral);color:#fff;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:.97rem;padding:.85rem 1.55rem;border-radius:14px;transition:transform .2s,background .2s}
+.btn:hover{background:var(--coral2);transform:translateY(-2px)}
+.btn.petroleo{background:var(--petroleo)}.btn.petroleo:hover{background:var(--petroleo2)}
+.btn.linha{background:transparent;border:1.5px solid var(--petroleo);color:var(--petroleo)}
+.btn.linha:hover{background:var(--petroleo);color:#fff}
+.btn.small{padding:.6rem 1.15rem;font-size:.9rem;border-radius:11px}
+/* hero */
+.hero{padding:4.2rem 0 4.8rem}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:3.5rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--coral2)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--coral)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2.5rem,5.4vw,4.2rem);line-height:1.06;letter-spacing:-.01em;color:var(--petroleo2);margin:1rem 0 1.2rem}
+h1 .destaque{color:var(--coral);white-space:nowrap}
+h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2rem,4.2vw,3rem);line-height:1.1;color:var(--petroleo2);margin:.7rem 0 .8rem}
+.hero .lead{font-size:1.12rem;color:var(--suave);max-width:33rem}
+.hero-acoes{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.hero-foto{position:relative}
+.hero-foto .foto{border-radius:26px;overflow:hidden;background:var(--menta);aspect-ratio:4/3.4}
+.hero-foto .foto img{width:100%;height:112%;object-fit:cover}
+.hero-foto .cartao{position:absolute;left:-30px;bottom:28px;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:1rem 1.2rem;box-shadow:0 20px 44px rgba(13,59,62,.16);display:flex;gap:.85rem;align-items:center;max-width:300px}
+.hero-foto .cartao .ponto{width:12px;height:12px;border-radius:50%;background:var(--zap);flex:none;box-shadow:0 0 0 5px var(--menta2)}
+.hero-foto .cartao strong{display:block;font-size:.97rem;color:var(--petroleo)}
+.hero-foto .cartao span{font-size:.86rem;color:var(--suave)}
+/* demo */
+.demo-secao{background:var(--petroleo);color:#e8f1ec;padding:5rem 0 5.5rem}
+.demo-secao h2{color:#fff}.demo-secao .eyebrow{color:#f0b79b}.demo-secao .eyebrow::before{background:#f0b79b}
+.sec-cabeca{max-width:46rem;margin-bottom:3rem}
+.sec-cabeca p{color:#bcd2c6;font-size:1.03rem}
+.demo-grid{display:grid;grid-template-columns:290px 400px 1fr;gap:2.2rem;align-items:start;justify-content:center}
+/* painel do fluxo */
+.painel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:1.6rem}
+.painel h3{font-family:"Space Grotesk",sans-serif;font-size:1.25rem;color:#fff;margin-bottom:.4rem}
+.painel>p{font-size:.9rem;color:#bcd2c6;margin-bottom:1.4rem}
+.progresso{height:6px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-bottom:1.6rem}
+.progresso i{display:block;height:100%;width:8%;background:var(--coral);border-radius:999px;transition:width .6s ease}
+.etapas{list-style:none;position:relative}
+.etapas::before{content:"";position:absolute;left:17px;top:14px;bottom:14px;width:2px;background:rgba(255,255,255,.16)}
+.etapa{display:flex;gap:1rem;padding:.72rem 0;position:relative;opacity:.5;transition:opacity .4s}
+.etapa .bolha{width:36px;height:36px;border-radius:50%;background:var(--petroleo);border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:800;font-size:.88rem;color:#fff;flex:none;z-index:1;transition:all .4s}
+.etapa strong{display:block;color:#fff;font-size:.98rem}
+.etapa span{font-size:.86rem;color:#bcd2c6}
+.etapa.ativa{opacity:1}
+.etapa.ativa .bolha{background:var(--coral);border-color:var(--coral);transform:scale(1.12)}
+.etapa.feita{opacity:.95}
+.etapa.feita .bolha{background:var(--zap);border-color:var(--zap)}
+/* celular */
+.celular{background:#111;border-radius:44px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.45);width:min(400px,100%);margin:0 auto}
+.tela{background:var(--zapfundo);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;height:640px}
+.zap-topo{background:#075e54;color:#fff;padding:.95rem 1.1rem;display:flex;align-items:center;gap:.8rem}
+.zap-topo .avatar{width:42px;height:42px;border-radius:50%;background:var(--menta);color:var(--petroleo);display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;flex:none}
+.zap-topo strong{display:block;font-size:1rem;line-height:1.2}
+.zap-topo span{font-size:.8rem;color:#c8e6d5}
+.zap-topo .reiniciar{margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;cursor:pointer;font-size:.8rem;font-weight:700;padding:.45rem .8rem;border-radius:999px}
+.zap-topo .reiniciar:hover{background:rgba(255,255,255,.26)}
+.conversa{flex:1;overflow-y:auto;padding:1.1rem .95rem;display:flex;flex-direction:column;gap:.55rem;scroll-behavior:smooth}
+.bolha-msg{max-width:84%;padding:.65rem .85rem;border-radius:12px;font-size:.93rem;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.12);white-space:pre-line}
+.bolha-msg.loja{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.bolha-msg.cliente{background:#d9fdd3;align-self:flex-end;border-top-right-radius:3px}
+.bolha-msg .hora{display:block;text-align:right;font-size:.68rem;color:#8696a0;margin-top:.3rem}
+.bolha-msg.sistema{align-self:center;background:#fdf3c6;color:#5c5322;font-size:.8rem;text-align:center;box-shadow:none}
+.digitando{align-self:flex-start;background:#fff;border-radius:12px;border-top-left-radius:3px;padding:.8rem 1rem;display:flex;gap:5px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.digitando i{width:7px;height:7px;border-radius:50%;background:#9aa8a2;animation:pulsa 1s infinite}
+.digitando i:nth-child(2){animation-delay:.18s}.digitando i:nth-child(3){animation-delay:.36s}
+@keyframes pulsa{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.opcoes{display:flex;flex-direction:column;gap:.5rem;align-self:stretch;margin-top:.35rem}
+.opcao{background:#fff;border:1.5px solid #b9d8c2;color:#075e54;font-weight:700;font-size:.92rem;cursor:pointer;padding:.72rem 1rem;border-radius:12px;text-align:center;transition:all .18s}
+.opcao:hover{background:#075e54;color:#fff;border-color:#075e54}
+.compositor{background:#f0f2f5;padding:.7rem;display:flex;gap:.55rem;align-items:center}
+.compositor input{flex:1;font:inherit;font-size:.95rem;border:0;border-radius:999px;padding:.78rem 1.05rem;outline:none;background:#fff;color:var(--texto);min-width:0}
+.compositor input:disabled{background:#e7eaed;color:#8a979e}
+.compositor button{width:46px;height:46px;border-radius:50%;border:0;background:#075e54;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.compositor button:disabled{background:#b6c2bc;cursor:not-allowed}
+/* coluna explicacao */
+.explicacao{display:flex;flex-direction:column;gap:1.3rem}
+.explicacao .bloco{background:#fff;color:var(--texto);border-radius:20px;padding:1.6rem}
+.explicacao .bloco h3{font-family:"Space Grotesk",sans-serif;font-size:1.3rem;color:var(--petroleo);margin-bottom:.5rem}
+.explicacao .bloco p{color:var(--suave);font-size:.97rem}
+.ficha{list-style:none;margin-top:.6rem}
+.ficha li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dashed var(--linha);font-size:.95rem}
+.ficha li:last-child{border-bottom:0}
+.ficha span{color:var(--suave)}.ficha strong{color:var(--petroleo);text-align:right}
+.ficha strong.vazio{color:#a9b6b0;font-weight:500}
+.dica{background:var(--areia);border-radius:20px;padding:1.4rem 1.6rem;color:#5c4a2a;font-size:.95rem}
+.dica strong{color:#43331a}
+/* ganhos */
+.secao{padding:5rem 0}
+.secao .sec-cabeca p{color:var(--suave)}
+.ganhos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.ganho{border-radius:20px;padding:1.8rem;border:1px solid var(--linha);background:#fff}
+.ganho:nth-child(2){background:var(--menta2);border-color:transparent;transform:translateY(18px)}
+.ganho:nth-child(4){background:var(--areia);border-color:transparent}
+.ganho .icone{width:48px;height:48px;border-radius:14px;background:var(--petroleo);color:var(--menta);display:grid;place-items:center;margin-bottom:1.1rem}
+.ganho:nth-child(2) .icone{background:var(--coral);color:#fff}
+.ganho h3{font-family:"Space Grotesk",sans-serif;font-size:1.28rem;color:var(--petroleo2);margin-bottom:.5rem}
+.ganho p{color:var(--suave);font-size:.96rem}
+.nota-honesta{margin-top:2.6rem;font-size:.94rem;color:var(--suave);max-width:52rem;border-left:3px solid var(--coral);padding-left:1.1rem}
+/* equipe */
+.equipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.equipe-foto{border-radius:26px;overflow:hidden;background:var(--menta);aspect-ratio:4/3.2}
+.equipe-foto img{width:100%;height:112%;object-fit:cover}
+.equipe-lista{list-style:none;margin-top:1.6rem;display:flex;flex-direction:column;gap:1.1rem}
+.equipe-lista li{display:flex;gap:1rem}
+.equipe-lista .check{width:30px;height:30px;border-radius:50%;background:var(--menta2);color:var(--petroleo);display:grid;place-items:center;flex:none;margin-top:2px}
+.equipe-lista strong{display:block;color:var(--petroleo2)}
+.equipe-lista span{color:var(--suave);font-size:.95rem}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.pergunta{border-bottom:1px solid var(--linha)}
+.pergunta button{width:100%;background:none;border:0;cursor:pointer;text-align:left;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.12rem;color:var(--petroleo2);padding:1.3rem .2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.pergunta .sinal{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--petroleo);display:grid;place-items:center;flex:none;transition:transform .3s;color:var(--petroleo)}
+.pergunta.aberta .sinal{transform:rotate(45deg);background:var(--petroleo);color:#fff}
+.pergunta .resposta{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.pergunta .resposta p{color:var(--suave);padding:0 .2rem 1.4rem;max-width:44rem}
+/* cta */
+.cta{background:var(--areia);border-radius:28px;padding:3.2rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.cta h2{margin-top:0}.cta p{color:#6b5a3d}
+.cta .acoes{display:flex;flex-direction:column;gap:.8rem;align-items:stretch}
+footer{background:var(--petroleo2);color:#bcd2c6;padding:3.5rem 0 5.5rem}
+.rodape-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer .logo .nome{color:#fff}footer p{font-size:.93rem;max-width:24rem;margin-top:.8rem}
+.rodape-links{display:flex;flex-direction:column;gap:.5rem}
+.rodape-links a{text-decoration:none}.rodape-links a:hover{color:#fff}
+.rodape-fim{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+@media(max-width:1100px){
+.demo-grid{grid-template-columns:260px 380px;justify-content:center}
+.explicacao{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.ganhos{grid-template-columns:1fr 1fr}.ganho:nth-child(2){transform:none}}
+@media(max-width:860px){
+.menu-links a:not(.btn){display:none}.menu-links .btn{padding:.55rem .9rem;font-size:.85rem;white-space:nowrap}
+.hero{padding:3rem 0 3.6rem}.hero-grid{grid-template-columns:1fr;gap:2.8rem}
+.hero-foto .cartao{left:14px;bottom:14px}
+.demo-grid{grid-template-columns:1fr}
+.painel{order:2}.celular{order:1}.explicacao{order:3;grid-template-columns:1fr}
+.etapas{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}.etapas::before{display:none}
+.equipe-grid{grid-template-columns:1fr}.cta{grid-template-columns:1fr;padding:2.2rem}
+.secao,.demo-secao{padding:3.6rem 0}}
+@media(max-width:520px){
+.ganhos{grid-template-columns:1fr}.etapas{grid-template-columns:1fr}
+.tela{height:600px}.hero-acoes .btn{width:100%}
+h1 .destaque{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="demo-tag">Projeto demonstrativo</div>
+
+<header><div class="wrap nav">
+<a class="logo" href="#inicio"><span class="simbolo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="nome">Clínica Vitta<small>Palmares · PE</small></span></a>
+<nav class="menu-links"><a href="#demo">Demonstração</a><a href="#ganhos">Ganhos práticos</a><a href="#equipe">Para a equipe</a><a href="#faq">Dúvidas</a>
+<a class="btn small" href="#demo">Testar a conversa</a></nav>
+</div></header>
+
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Atendimento pelo WhatsApp</span>
+<h1>O paciente agenda pelo WhatsApp, <span class="destaque">sem esperar</span> a recepção liberar.</h1>
+<p class="lead">Nesta demonstração, você faz o papel do paciente da Clínica Vitta, em Palmares. Toque nas opções da conversa e veja o atendimento responder, entender o que a pessoa precisa, agendar e ainda lembrar na véspera.</p>
+<div class="hero-acoes"><a class="btn" href="#demo">Começar a demonstração</a><a class="btn linha" href="#ganhos">Ver os ganhos práticos</a></div>
+</div>
+<div class="hero-foto">
+<div class="foto"><img id="heroImg" src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=80" alt="Profissional de saúde usando tablet na clínica" onerror="this.style.display='none'"></div>
+<div class="cartao"><span class="ponto"></span><div><strong>Atendimento aberto</strong><span>responde na hora, inclusive fora do horário da recepção.</span></div></div>
+</div></div></section>
+
+<section class="demo-secao" id="demo"><div class="wrap">
+<div class="sec-cabeca reveal"><span class="eyebrow">Demonstração interativa</span>
+<h2>Converse como se fosse o paciente</h2>
+<p>Use as opções dentro do celular. Ao lado, o painel mostra em que etapa a conversa está e quais informações já foram coletadas, do mesmo jeito que a equipe enxergaria.</p></div>
+
+<div class="demo-grid">
+<aside class="painel reveal" aria-label="Painel do fluxo de atendimento">
+<h3>Fluxo do atendimento</h3>
+<p>Cada etapa acontece dentro da conversa, sem o paciente precisar ligar ou baixar aplicativo.</p>
+<div class="progresso"><i id="barraProgresso"></i></div>
+<ol class="etapas" id="etapas">
+<li class="etapa" data-etapa="1"><span class="bolha">1</span><div><strong>Saudação</strong><span>Recebe a pessoa e apresenta os caminhos.</span></div></li>
+<li class="etapa" data-etapa="2"><span class="bolha">2</span><div><strong>Entende a necessidade</strong><span>Especialidade, tipo de consulta e convênio.</span></div></li>
+<li class="etapa" data-etapa="3"><span class="bolha">3</span><div><strong>Agenda</strong><span>Mostra dias e horários livres da agenda.</span></div></li>
+<li class="etapa" data-etapa="4"><span class="bolha">4</span><div><strong>Confirma</strong><span>Resumo completo e código do agendamento.</span></div></li>
+<li class="etapa" data-etapa="5"><span class="bolha">5</span><div><strong>Acompanha depois</strong><span>Lembrete na véspera e mensagem após a consulta.</span></div></li>
+</ol>
+</aside>
+
+<div class="celular reveal" id="celular">
+<div class="tela">
+<div class="zap-topo">
+<span class="avatar">CV</span>
+<div><strong>Clínica Vitta</strong><span id="statusZap">online agora</span></div>
+<button class="reiniciar" id="reiniciar" type="button">Reiniciar</button>
+</div>
+<div class="conversa" id="conversa" aria-live="polite"></div>
+<div class="compositor">
+<input id="entrada" type="text" placeholder="Digite ou toque em uma opção" autocomplete="off">
+<button id="enviar" type="button" aria-label="Enviar mensagem">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
+</button></div>
+</div></div>
+
+<div class="explicacao">
+<div class="bloco reveal"><h3 id="explicaTitulo">O que está acontecendo</h3><p id="explicaTexto">A conversa começa com uma saudação curta e opções claras. A pessoa não precisa explicar tudo do zero nem esperar alguém da recepção ficar livre.</p></div>
+<div class="bloco reveal"><h3>Informações coletadas</h3>
+<ul class="ficha">
+<li><span>Assunto</span><strong class="vazio" id="fichaAssunto">aguardando</strong></li>
+<li><span>Especialidade</span><strong class="vazio" id="fichaEspecialidade">aguardando</strong></li>
+<li><span>Tipo de consulta</span><strong class="vazio" id="fichaTipo">aguardando</strong></li>
+<li><span>Convênio ou particular</span><strong class="vazio" id="fichaPagamento">aguardando</strong></li>
+<li><span>Dia e horário</span><strong class="vazio" id="fichaQuando">aguardando</strong></li>
+<li><span>Nome do paciente</span><strong class="vazio" id="fichaNome">aguardando</strong></li>
+</ul></div>
+<div class="dica reveal"><strong>Para testar de verdade:</strong> faça o caminho completo uma vez e depois reinicie escolhendo outro assunto, como valores e convênios. Repare como a conversa sempre volta para o agendamento sem travar.</div>
+</div>
+</div></div></section>
+
+<section class="secao" id="ganhos"><div class="wrap">
+<div class="sec-cabeca reveal"><span class="eyebrow">Ganhos práticos</span>
+<h2>O que esse atendimento pode mudar na rotina</h2>
+<p>Sem promessa milagrosa: são ganhos de organização que aparecem quando a conversa segue um fluxo bem montado e a equipe acompanha.</p></div>
+<div class="ganhos">
+<div class="ganho reveal"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+<h3>Menos espera para o paciente</h3><p>Quem chama à noite ou no fim de semana já recebe resposta e pode deixar a consulta marcada, em vez de esperar o próximo dia útil.</p></div>
+<div class="ganho reveal"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+<h3>Agenda mais organizada</h3><p>Dia, horário, especialidade e convênio chegam registrados do mesmo jeito, o que facilita conferir a agenda e evitar marcação duplicada.</p></div>
+<div class="ganho reveal"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+<h3>Lembrete antes da consulta</h3><p>A mensagem de véspera pede a confirmação de presença. Quem não pode ir remarca a tempo, e o horário pode ser oferecido a outra pessoa.</p></div>
+<div class="ganho reveal"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+<h3>Perguntas repetidas respondidas</h3><p>Valores, convênios aceitos, endereço e horário de funcionamento saem na hora, sem ocupar a recepção com a mesma resposta o dia todo.</p></div>
+<div class="ganho reveal"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+<h3>Recepção livre para quem está na clínica</h3><p>Com o básico resolvido na conversa, a equipe presencial consegue olhar no olho de quem chegou, em vez de viver pendurada no telefone.</p></div>
+<div class="ganho reveal"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></div>
+<h3>Retorno de quem sumiu</h3><p>Depois da consulta, uma mensagem curta pergunta como a pessoa está e lembra do retorno. É cuidado com o paciente e agenda viva ao mesmo tempo.</p></div>
+</div>
+<p class="nota-honesta reveal">O resultado depende da rotina de cada clínica: volume de mensagens, tamanho da equipe e disciplina para manter a agenda atualizada. O fluxo ajuda a organizar, mas quem faz a diferença continua sendo o atendimento humano quando o assunto pede.</p>
+</div></section>
+
+<section class="secao" id="equipe" style="padding-top:1rem"><div class="wrap equipe-grid">
+<div class="equipe-foto reveal"><img id="equipeImg" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=80" alt="Equipe de saúde conferindo informações em tablet" onerror="this.style.display='none'"></div>
+<div class="reveal"><span class="eyebrow">Para a equipe</span>
+<h2>A recepção continua no comando</h2>
+<p style="color:var(--suave)">O fluxo cuida do caminho repetido. Quando a conversa foge do roteiro, uma pessoa da equipe assume na mesma conversa, sem o paciente precisar começar de novo.</p>
+<ul class="equipe-lista">
+<li><span class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><strong>Assunção a qualquer momento</strong><span>A equipe vê a conversa inteira e entra quando quiser, com todo o contexto.</span></div></li>
+<li><span class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><strong>Textos com a cara da clínica</strong><span>Saudação, valores e orientações escritos no tom que a sua equipe já usa.</span></div></li>
+<li><span class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><strong>Agenda sob controle</strong><span>Horários oferecidos são os que a clínica liberar. Feriado e férias entram no bloqueio.</span></div></li>
+<li><span class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><strong>Serve para loja também</strong><span>O mesmo desenho funciona para pedir orçamento, tirar dúvida de produto e acompanhar pedido.</span></div></li>
+</ul></div></div></section>
+
+<section class="secao" id="faq" style="padding-top:1rem"><div class="wrap">
+<div class="sec-cabeca reveal" style="margin-left:auto;margin-right:auto;text-align:center"><span class="eyebrow">Dúvidas frequentes</span>
+<h2>Perguntas de quem está avaliando</h2></div>
+<div class="faq">
+<div class="pergunta reveal"><button type="button">O paciente precisa baixar algum aplicativo?<span class="sinal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+<div class="resposta"><p>Não. A conversa acontece no WhatsApp que a pessoa já usa, no número da clínica. É só chamar e tocar nas opções.</p></div></div>
+<div class="pergunta reveal"><button type="button">E se a pessoa escrever algo fora das opções?<span class="sinal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+<div class="resposta"><p>O fluxo tenta entender o assunto pelas palavras mais comuns e, quando não tem certeza, chama a recepção para continuar a conversa. Ninguém fica falando sozinho.</p></div></div>
+<div class="pergunta reveal"><button type="button">Dá para usar o número que a clínica já tem?<span class="sinal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+<div class="resposta"><p>Na maioria dos casos, sim, usando os canais oficiais do WhatsApp para empresas. A implantação é feita com a clínica acompanhando cada etapa, sem perder o histórico de contatos.</p></div></div>
+<div class="pergunta reveal"><button type="button">Isso substitui a recepção?<span class="sinal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+<div class="resposta"><p>Não. Ele resolve o caminho repetido, como agendar, lembrar e informar valores. Assunto delicado, urgência e negociação continuam com a equipe, que assume a conversa quando precisar.</p></div></div>
+<div class="pergunta reveal"><button type="button">Quanto tempo leva para colocar no ar?<span class="sinal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+<div class="resposta"><p>Depende do tamanho do fluxo e da agenda da clínica. O caminho comum é montar as respostas, testar com a equipe por alguns dias e só então abrir para os pacientes.</p></div></div>
+</div></div></section>
+
+<section class="secao" style="padding-top:0"><div class="wrap">
+<div class="cta reveal">
+<div><h2>Quer ver esse fluxo com os dados da sua empresa?</h2>
+<p>Monte a conversa com as suas especialidades, valores e horários, e teste como o seu cliente enxergaria. Demonstração sem compromisso, com marca e textos adaptados ao seu negócio.</p></div>
+<div class="acoes"><a class="btn" href="#demo">Testar a demonstração de novo</a><a class="btn petroleo" href="#ganhos">Rever os ganhos práticos</a></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="rodape-grid">
+<div><a class="logo" href="#inicio"><span class="simbolo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="nome">Clínica Vitta<small style="color:#9db8a4">Palmares · PE</small></span></a>
+<p>Demonstração de atendimento pelo WhatsApp. Clínica, profissionais, valores e horários fictícios, criados para apresentação.</p></div>
+<nav class="rodape-links"><a href="#demo">Demonstração</a><a href="#ganhos">Ganhos práticos</a><a href="#equipe">Para a equipe</a><a href="#faq">Dúvidas</a></nav>
+<div class="rodape-links"><span style="color:#fff;font-weight:700">Visite</span>
+<span>Av. José Américo de Miranda, 480<br>Centro, Palmares, PE</span><span>Seg a sex, 7h às 19h · Sáb, 7h às 12h</span></div>
+</div>
+<div class="rodape-fim"><span>Clínica Vitta · Projeto demonstrativo, marca fictícia.</span><span>Nenhuma conversa real acontece nesta página.</span></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+var conversa=document.getElementById("conversa");
+var entrada=document.getElementById("entrada");
+var enviar=document.getElementById("enviar");
+var dados={};
+var aguardandoNome=false;var sessao=0;
+
+var EXPLICACOES={
+1:["Saudação rápida","A conversa começa com uma saudação curta e opções claras. A pessoa não precisa explicar tudo do zero nem esperar alguém da recepção ficar livre."],
+2:["Entendendo a necessidade","Antes de mostrar horário, o atendimento pergunta especialidade, se é primeira consulta ou retorno e se é convênio ou particular. Isso evita agendar no profissional errado."],
+3:["Agendamento guiado","Só aparecem dias e horários livres da agenda daquela especialidade. A pessoa escolhe tocando, sem digitar data nem correr risco de marcar em horário ocupado."],
+4:["Confirmação com resumo","Antes de fechar, o paciente confere tudo e recebe um código. Se algo estiver errado, ele troca o horário sem recomeçar a conversa."],
+5:["Acompanhamento depois","Na véspera chega o lembrete pedindo confirmação de presença. Depois da consulta, uma mensagem curta cuida do retorno. É a etapa que mais ajuda a reduzir falta."]};
+
+function horaAgora(){var d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+function rolar(){conversa.scrollTop=conversa.scrollHeight;}
+function bolha(texto,quem){
+var div=document.createElement("div");
+div.className="bolha-msg "+quem;
+div.textContent=texto;
+if(quem!=="sistema"){var h=document.createElement("span");h.className="hora";h.textContent=horaAgora();div.appendChild(h);}
+conversa.appendChild(div);rolar();
+if(window.gsap)gsap.from(div,{y:14,opacity:0,duration:.4,ease:"power2.out"});
+return div;}
+function mostrarOpcoes(opcoes){
+var caixa=document.createElement("div");caixa.className="opcoes";
+opcoes.forEach(function(op){
+var b=document.createElement("button");b.type="button";b.className="opcao";b.textContent=op.rotulo;
+b.addEventListener("click",function(){caixa.remove();bolha(op.rotulo,"cliente");op.acao();});
+caixa.appendChild(b);});
+conversa.appendChild(caixa);rolar();
+if(window.gsap)gsap.from(caixa.children,{y:12,opacity:0,duration:.4,stagger:.07,ease:"power2.out"});}
+function responder(textos,opcoes,etapa){
+var minhaSessao=sessao;
+if(etapa)marcarEtapa(etapa);
+var fila=textos.slice();
+function proxima(){
+if(!fila.length){if(opcoes)mostrarOpcoes(opcoes);return;}
+var dig=document.createElement("div");dig.className="digitando";dig.innerHTML="<i></i><i></i><i></i>";
+conversa.appendChild(dig);rolar();
+document.getElementById("statusZap").textContent="digitando...";
+setTimeout(function(){if(minhaSessao!==sessao){dig.remove();return;}dig.remove();document.getElementById("statusZap").textContent="online agora";
+bolha(fila.shift(),"loja");proxima();},750);}
+proxima();}
+function marcarEtapa(n){
+document.querySelectorAll(".etapa").forEach(function(el){
+var num=+el.dataset.etapa;
+el.classList.toggle("ativa",num===n);
+el.classList.toggle("feita",num<n);
+if(num<n)el.querySelector(".bolha").innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+else el.querySelector(".bolha").textContent=num;});
+document.getElementById("barraProgresso").style.width=(n/5*100)+"%";
+var ex=EXPLICACOES[n];
+var titulo=document.getElementById("explicaTitulo"),texto=document.getElementById("explicaTexto");
+titulo.textContent=ex[0];texto.textContent=ex[1];
+if(window.gsap)gsap.fromTo([titulo,texto],{y:10,opacity:0},{y:0,opacity:1,duration:.5,stagger:.08,ease:"power2.out"});}
+function ficha(id,valor){var el=document.getElementById(id);el.textContent=valor;el.classList.remove("vazio");}
+
+function proximosDias(){
+var dias=[],nomes=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],d=new Date(),adicionados=0;
+while(adicionados<3){d.setDate(d.getDate()+1);
+if(d.getDay()===0)continue;
+var rotulo=nomes[d.getDay()]+" ("+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+")";
+dias.push({rotulo:rotulo.charAt(0).toUpperCase()+rotulo.slice(1),sabado:d.getDay()===6});
+adicionados++;}
+return dias;}
+
+function inicio(){
+sessao++;dados={};aguardandoNome=false;
+conversa.innerHTML="";
+["fichaAssunto","fichaEspecialidade","fichaTipo","fichaPagamento","fichaQuando","fichaNome"].forEach(function(id){
+var el=document.getElementById(id);el.textContent="aguardando";el.classList.add("vazio");});
+liberarEntrada("Digite ou toque em uma opção");
+bolha("Demonstração: você é o paciente. Toque nas opções para conversar.","sistema");
+responder(["Olá, seja bem-vindo à Clínica Vitta, aqui em Palmares. Como posso ajudar você hoje?"],[
+{rotulo:"Agendar uma consulta",acao:function(){dados.assunto="Agendamento";ficha("fichaAssunto","Agendamento");perguntarEspecialidade();}},
+{rotulo:"Valores e convênios",acao:mostrarValores},
+{rotulo:"Falar com a recepção",acao:falarRecepcao}],1);}
+
+function mostrarValores(){
+dados.assunto="Valores e convênios";ficha("fichaAssunto","Valores e convênios");
+responder(["Claro. A consulta particular fica a partir de R$ 150, dependendo da especialidade.",
+"Trabalhamos com os principais convênios da região e aceitamos Pix e cartão. Na hora de agendar, você confirma o valor certinho da sua especialidade."],
+[{rotulo:"Quero agendar",acao:perguntarEspecialidade},
+{rotulo:"Voltar ao início",acao:inicio}],1);}
+
+function falarRecepcao(){
+dados.assunto="Recepção";ficha("fichaAssunto","Recepção");
+responder(["Sem problema. A recepção atende de segunda a sexta, das 7h às 19h, e no sábado até meio-dia.",
+"Se preferir, você já deixa a consulta agendada por aqui mesmo, sem esperar. O que acha?"],
+[{rotulo:"Agendar por aqui",acao:perguntarEspecialidade},
+{rotulo:"Aguardo a recepção",acao:function(){
+responder(["Combinado. Assim que a equipe estiver livre, continua a conversa com você por aqui mesmo. Obrigado pela paciência."],
+[{rotulo:"Reiniciar a demonstração",acao:inicio}],1);}}],1);}
+
+function perguntarEspecialidade(){
+responder(["Perfeito. Para qual especialidade você quer agendar?"],
+["Clínico geral","Pediatria","Ginecologia","Odontologia"].map(function(esp){
+return{rotulo:esp,acao:function(){dados.especialidade=esp;ficha("fichaEspecialidade",esp);perguntarTipo();}};}),2);}
+
+function perguntarTipo(){
+responder(["Certo, "+dados.especialidade.toLowerCase()+". É a sua primeira consulta com a gente ou é retorno?"],
+[{rotulo:"Primeira consulta",acao:function(){dados.tipo="Primeira consulta";ficha("fichaTipo",dados.tipo);perguntarPagamento();}},
+{rotulo:"Retorno",acao:function(){dados.tipo="Retorno";ficha("fichaTipo",dados.tipo);perguntarPagamento();}}],2);}
+
+function perguntarPagamento(){
+responder(["E vai ser por convênio ou particular?"],
+[{rotulo:"Convênio",acao:function(){dados.pagamento="Convênio";ficha("fichaPagamento","Convênio");perguntarDia();}},
+{rotulo:"Particular",acao:function(){dados.pagamento="Particular";ficha("fichaPagamento","Particular");perguntarDia();}}],2);}
+
+function perguntarDia(){
+responder(["Ótimo. Estes são os próximos dias com horário livre para "+dados.especialidade.toLowerCase()+". Qual fica melhor para você?"],
+proximosDias().map(function(dia){
+return{rotulo:dia.rotulo,acao:function(){dados.dia=dia.rotulo;dados.sabado=dia.sabado;perguntarHora();}};}),3);}
+
+function perguntarHora(){
+var horarios=dados.sabado?["7h30","9h","10h30"]:["8h30","10h","14h30","16h"];
+responder(["Para "+dados.dia.toLowerCase()+", temos estes horários:"],
+horarios.map(function(h){
+return{rotulo:h,acao:function(){dados.hora=h;ficha("fichaQuando",dados.dia+" às "+h);perguntarNome();}};}),3);}
+
+function travarEntrada(texto){entrada.disabled=true;enviar.disabled=true;entrada.placeholder=texto;entrada.value="";}
+function liberarEntrada(texto,focar){entrada.disabled=false;enviar.disabled=false;entrada.placeholder=texto;if(focar)entrada.focus();}
+
+function perguntarNome(){
+responder(["Quase lá. Para fechar o agendamento, como é o seu nome completo?"],[
+{rotulo:"Usar nome de exemplo: Ana Clara Souza",acao:function(){receberNome("Ana Clara Souza");}}],3);
+var minhaSessao=sessao;
+setTimeout(function(){if(minhaSessao!==sessao)return;aguardandoNome=true;liberarEntrada("Digite seu nome e envie",true);},900);}
+
+function receberNome(nome){
+aguardandoNome=false;liberarEntrada("Digite ou toque em uma opção");
+dados.nome=nome;ficha("fichaNome",nome);
+var primeiro=nome.split(" ")[0];
+responder(["Obrigado, "+primeiro+". Confira se está tudo certo:",
+dados.especialidade+" ("+dados.tipo.toLowerCase()+")\n"+dados.dia+" às "+dados.hora+"\n"+dados.pagamento+"\nPaciente: "+nome],
+[{rotulo:"Confirmar agendamento",acao:confirmar},
+{rotulo:"Trocar o horário",acao:perguntarDia}],4);}
+
+function confirmar(){
+dados.codigo="CV-"+Math.random().toString(36).slice(2,6).toUpperCase();
+responder(["Agendamento confirmado, "+dados.nome.split(" ")[0]+". Seu código é "+dados.codigo+".",
+"Chegue com 15 minutos de antecedência e traga documento com foto"+(dados.pagamento==="Convênio"?" e a carteirinha do convênio.":"."),
+"Na véspera, mando uma mensagem aqui para confirmar sua presença. Quer ver como ela chega?"],
+[{rotulo:"Ver o lembrete de véspera",acao:lembrete},
+{rotulo:"Ver a mensagem pós-consulta",acao:posConsulta},
+{rotulo:"Reiniciar a demonstração",acao:inicio}],4);}
+
+function lembrete(){
+bolha("Mensagem enviada na véspera da consulta:","sistema");
+responder(["Olá, "+dados.nome.split(" ")[0]+". Passando para lembrar da sua consulta de "+dados.especialidade.toLowerCase()+" amanhã às "+dados.hora+", aqui na Clínica Vitta.",
+"Você confirma a presença?"],
+[{rotulo:"Confirmo, estarei lá",acao:function(){
+responder(["Perfeito, presença confirmada. Te esperamos amanhã. Qualquer imprevisto, é só chamar por aqui."],
+[{rotulo:"Ver a mensagem pós-consulta",acao:posConsulta},
+{rotulo:"Reiniciar a demonstração",acao:inicio}],5);}},
+{rotulo:"Preciso remarcar",acao:function(){
+responder(["Sem problema, obrigado por avisar. Vamos escolher outro dia agora mesmo, e o horário de amanhã fica livre para outro paciente."],
+proximosDias().map(function(dia){
+return{rotulo:dia.rotulo,acao:function(){dados.dia=dia.rotulo;dados.sabado=dia.sabado;perguntarHora();}};}),5);}}],5);}
+
+function posConsulta(){
+bolha("Mensagem enviada no dia seguinte à consulta:","sistema");
+responder(["Olá, "+dados.nome.split(" ")[0]+". Como você está se sentindo depois da consulta de ontem?",
+"Se o médico pediu retorno, já posso deixar o próximo horário reservado para você."],
+[{rotulo:"Quero agendar o retorno",acao:function(){dados.tipo="Retorno";ficha("fichaTipo","Retorno");perguntarDia();}},
+{rotulo:"Estou bem, obrigado",acao:function(){
+responder(["Que bom saber. Cuide-se e, quando precisar, é só chamar a Clínica Vitta por aqui."],
+[{rotulo:"Reiniciar a demonstração",acao:inicio}],5);}}],5);}
+
+enviar.addEventListener("click",enviarTexto);
+entrada.addEventListener("keydown",function(e){if(e.key==="Enter")enviarTexto();});
+function enviarTexto(){
+var texto=entrada.value.trim();
+if(aguardandoNome){
+if(texto.length<2){entrada.placeholder="Digite seu nome para continuar";entrada.focus();return;}
+entrada.value="";bolha(texto,"cliente");receberNome(texto);return;}
+if(!texto)return;
+entrada.value="";bolha(texto,"cliente");
+document.querySelectorAll(".opcoes").forEach(function(o){o.remove();});
+var t=texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+if(/valor|preco|convenio|quanto|custa|plano/.test(t)){mostrarValores();}
+else if(/recepcao|humano|atendente|pessoa|telefone|ligar/.test(t)){falarRecepcao();}
+else if(/agendar|consulta|horario|marcar|retorno|remarcar/.test(t)){dados.assunto="Agendamento";ficha("fichaAssunto","Agendamento");perguntarEspecialidade();}
+else if(/^(oi|ola|bom dia|boa tarde|boa noite)/.test(t)){inicio();}
+else{responder(["Entendi. Para não te deixar esperando, já chamo a recepção para continuar por aqui. Enquanto isso, se quiser, você pode agendar direto comigo."],
+[{rotulo:"Agendar uma consulta",acao:function(){dados.assunto="Agendamento";ficha("fichaAssunto","Agendamento");perguntarEspecialidade();}},
+{rotulo:"Valores e convênios",acao:mostrarValores},
+{rotulo:"Voltar ao início",acao:inicio}],1);}}
+document.getElementById("reiniciar").addEventListener("click",inicio);
+
+/* faq */
+document.querySelectorAll(".pergunta").forEach(function(item){
+var botao=item.querySelector("button"),resposta=item.querySelector(".resposta");
+botao.addEventListener("click",function(){
+var aberta=item.classList.contains("aberta");
+document.querySelectorAll(".pergunta").forEach(function(o){o.classList.remove("aberta");o.querySelector(".resposta").style.maxHeight="0";});
+if(!aberta){item.classList.add("aberta");resposta.style.maxHeight=resposta.scrollHeight+"px";}});});
+
+inicio();
+
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+gsap.from(".hero .eyebrow, .hero h1, .hero .lead, .hero-acoes",{y:34,opacity:0,duration:.9,stagger:.12,ease:"power3.out",delay:.1});
+gsap.from(".hero-foto",{y:52,opacity:0,duration:1,ease:"power3.out",delay:.3});
+gsap.to("#heroImg",{yPercent:-10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+gsap.fromTo("#celular",{rotate:-1.6,y:30},{rotate:0,y:0,ease:"none",scrollTrigger:{trigger:"#demo",start:"top 85%",end:"top 25%",scrub:true}});
+gsap.utils.toArray(".reveal").forEach(function(el){gsap.from(el,{y:42,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});});
+gsap.to("#equipeImg",{yPercent:-10,ease:"none",scrollTrigger:{trigger:"#equipe",start:"top bottom",end:"bottom top",scrub:true}});}
+</script>
+</body>
+</html>
